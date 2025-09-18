@@ -20,37 +20,40 @@ class UploadScreenView extends ConsumerWidget {
       body: Column(
         children: [
           const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ElevatedButton.icon(
-                onPressed: () async {
-                  final picker = ImagePicker();
-                  final picked = await picker.pickMultiImage();
-                  if (picked.isEmpty) return;
-                  final paths = picked.map((x) => x.path).take(5).toList();
-                  notifier.setPickedFiles(paths);
-                },
-                icon: const Icon(Icons.photo_library),
-                label: const Text('Pick up to 5'),
-              ),
-              const SizedBox(width: 12),
-              ElevatedButton.icon(
-                onPressed: state.items.isEmpty
-                    ? null
-                    : () => notifier.startUploadQueue(),
-                icon: const Icon(Icons.cloud_upload),
-                label: const Text('Start upload'),
-              ),
-              const SizedBox(width: 12),
-              OutlinedButton.icon(
-                onPressed: state.items.any((e) => e.status == UploadStatus.error)
-                    ? () => notifier.retryFailed()
-                    : null,
-                icon: const Icon(Icons.refresh),
-                label: const Text('Retry failed'),
-              ),
-            ],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: () async {
+                    final picker = ImagePicker();
+                    final picked = await picker.pickMultiImage();
+                    if (picked.isEmpty) return;
+                    final paths = picked.map((x) => x.path).take(5).toList();
+                    notifier.setPickedFiles(paths);
+                  },
+                  icon: const Icon(Icons.photo_library),
+                  label: const Text('Pick up to 5'),
+                ),
+                ElevatedButton.icon(
+                  onPressed: state.items.isEmpty
+                      ? null
+                      : () => notifier.startUploadQueue(),
+                  icon: const Icon(Icons.cloud_upload),
+                  label: const Text('Start upload'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: state.items.any((e) => e.status == UploadStatus.error)
+                      ? () => notifier.retryFailed()
+                      : null,
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Retry failed'),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 12),
           if (state.items.isNotEmpty)

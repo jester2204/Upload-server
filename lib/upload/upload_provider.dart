@@ -12,7 +12,14 @@ final dioProvider = Provider<Dio>((ref) {
   // Android эмулятор обращается к хосту через 10.0.2.2
   final isAndroid = defaultTargetPlatform == TargetPlatform.android;
   final base = isAndroid ? 'http://10.0.2.2:8080' : 'http://localhost:8080';
-  final dio = Dio(BaseOptions(baseUrl: base));
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: base,
+      connectTimeout: const Duration(seconds: 5),
+      receiveTimeout: const Duration(seconds: 15),
+      sendTimeout: const Duration(seconds: 15),
+    ),
+  );
   return dio;
 });
 
